@@ -64,7 +64,7 @@ from astropy.table import Table
 from drizzlepac.haputils import constants
 from drizzlepac.haputils.background_median import aperture_stats_tbl
 from photutils.aperture import aperture_photometry
-from photutils import use_future_column_names
+from drizzlepac.haputils._photutils_compat import use_future_column_names
 
 def iraf_style_photometry(phot_apertures, bg_apertures, data, photflam, photplam, error_array=None,
                           bg_method='mode', epadu=1.0):
