@@ -49,7 +49,6 @@ from bokeh.models.tools import HoverTool
 from itertools import chain
 import numpy as np
 from photutils.detection import DAOStarFinder
-from photutils import use_future_column_names
 from scipy import ndimage
 from scipy.spatial import KDTree
 
@@ -58,6 +57,7 @@ from drizzlepac import util, wcs_functions
 from drizzlepac.haputils import hla_flag_filter
 from drizzlepac.haputils import catalog_utils
 from drizzlepac.haputils import astrometric_utils as au
+from drizzlepac.haputils._photutils_compat import use_future_column_names
 from drizzlepac.haputils import cell_utils
 import drizzlepac.haputils.comparison_utils as cu
 import drizzlepac.haputils.diagnostic_utils as du

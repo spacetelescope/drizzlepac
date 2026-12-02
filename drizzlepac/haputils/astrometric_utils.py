@@ -49,7 +49,6 @@ from astropy.utils import minversion
 from astropy.utils.decorators import deprecated, deprecated_renamed_argument
 
 import photutils
-from photutils import use_future_column_names
 from photutils.segmentation import (detect_sources, SourceCatalog, detect_threshold,
                                     deblend_sources, SegmentationImage)
 
@@ -76,6 +75,7 @@ from stsci.tools.bitmask import bitfield_to_boolean_mask
 import stsci.tools
 
 from ..tweakutils import build_xy_zeropoint, ndfind
+from ._photutils_compat import use_future_column_names
 
 __taskname__ = 'astrometric_utils'
 
