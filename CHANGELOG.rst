@@ -21,6 +21,10 @@ number of the code change for that issue.  These PRs can be viewed at:
 3.12.0 (TBD)
 ============
 
+- Fixed a ``KeyError`` when generating point-source catalogs with the ``dao``
+  or ``iraf`` star finder, or with the ``DAOStarFinder`` fallback of the
+  ``psf`` star finder, when using photutils 3.0 or later. [#2208]
+
 - Updated the HAP code for photutils 4.0. The names that were deprecated in
   photutils 3.0 (``nlabels``, ``get_labels``, ``detection_cat``, and
   ``bkgrms_estimator``) are no longer used with photutils 3.0 or later, and

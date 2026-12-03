@@ -1212,6 +1212,13 @@ class HAPPointCatalog(HAPCatalogBase):
                     # Convert the QTable to an Astropy Table
                     reg_sources = Table(reg_sources)
 
+                    # The photutils star finders return the photutils 3+ column names.
+                    # Rename them to the pre-photutils 3+ names, which are the names
+                    # returned by UserStarFinder and used in the rest of this class.
+                    astrometric_utils._translate_columns(reg_sources)
+                    if 'n_pixels' in reg_sources.colnames:
+                        reg_sources.rename_column('n_pixels', 'npix')
+
                     # Remove the extra column added in Photutils v2.0.  A "daofind_mag"
                     # column was added for comparison to the original IRAF DAOFIND algorithm.
                     if "daofind_mag" in reg_sources.colnames:
