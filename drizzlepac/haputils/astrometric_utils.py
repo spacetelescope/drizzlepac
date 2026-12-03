@@ -1305,7 +1305,7 @@ def extract_sources(img, dqmask=None, fwhm=3.0, kernel=None, photmode=None,
             norm = ImageNormalize(stretch=SqrtStretch())
         fig, ax = plt.subplots(2, 2, figsize=(8, 8))
         ax[0][0].imshow(imgarr, origin='lower', cmap='Greys_r', norm=norm, vmax=vmax)
-        ax[0][1].imshow(segm, origin='lower', cmap=segm.cmap(random_state=12345))
+        ax[0][1].imshow(segm.data, origin='lower', cmap=segm.make_cmap(seed=12345))
         ax[0][1].set_title('Segmentation Map')
         if not isinstance(segment_threshold, float):
             ax[1][1].imshow(segment_threshold, origin='lower')

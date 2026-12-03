@@ -1,11 +1,13 @@
 import warnings
 
 import numpy as np
+import pytest
 from astropy.utils.exceptions import AstropyDeprecationWarning
 from photutils.segmentation import SourceCatalog, detect_sources
 
 from drizzlepac.haputils.astrometric_utils import (classify_sources,
-                                                   compute_2d_background)
+                                                   compute_2d_background,
+                                                   extract_sources)
 
 
 def test_classify_sources():
@@ -39,3 +41,23 @@ def test_compute_2d_background():
     assert bkg_rms.shape == data.shape
     # the background is a constant if Background2D fails
     assert np.ptp(bkg) > 5
+
+
+def test_extract_sources_plot():
+    plt = pytest.importorskip("matplotlib.pyplot")
+    plt.switch_backend("Agg")
+
+    y, x = np.mgrid[:51, :101]
+    data = 100 * np.exp(-((x - 25) ** 2 + (y - 25) ** 2) / 18)
+    data += 100 * np.exp(-((x - 75) ** 2 + (y - 25) ** 2) / 18)
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", AstropyDeprecationWarning)
+        tbl, segm, _ = extract_sources(data, fwhm=3.0, classify=False,
+                                       centering_mode="segmentation",
+                                       segment_threshold=np.full(data.shape, 5.0),
+                                       plot=True)
+    plt.close("all")
+
+    assert len(tbl) == 2
+    assert len(segm.labels) == 2
