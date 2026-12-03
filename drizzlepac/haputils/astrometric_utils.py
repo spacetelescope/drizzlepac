@@ -1392,7 +1392,10 @@ def classify_sources(catalog, fwhm, sources=None):
         semiminor_axis = catalog.semiminor_axis.to_value()  # (num_sources,)
     else:
         semiminor_axis = catalog.semiminor_sigma.to_value()  # (num_sources,)
-    elon = catalog.elongation.to_value()  # (num_sources,)
+    elon = catalog.elongation  # (num_sources,)
+    if isinstance(elon, u.Quantity):
+        # photutils < 3.2 returns a dimensionless Quantity
+        elon = elon.value
     # Determine how many sources we have.
     if sources is None:
         sources = (0, len(moments))

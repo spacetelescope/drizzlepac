@@ -21,6 +21,10 @@ number of the code change for that issue.  These PRs can be viewed at:
 3.12.0 (TBD)
 ============
 
+- Updated ``classify_sources`` to handle the ``SourceCatalog.elongation``
+  property being a plain array instead of a dimensionless ``Quantity`` in
+  photutils 3.2. [#2208]
+
 - Deprecating match_2dhist_fit function in favor of identical match_default_fit
   function. [#2189]
 
