@@ -719,10 +719,16 @@ def compute_2d_background(imgarr, box_size, win_size,
         log.info("")
         log.info("Percentile in use: {}".format(percentile))
         try:
-            bkg = Background2D(imgarr, (box_size, box_size), filter_size=(win_size, win_size),
-                               bkg_estimator=bkg_estimator(),
-                               bkgrms_estimator=rms_estimator(),
-                               exclude_percentile=percentile)
+            if PHOTUTILS_GE_3:
+                bkg = Background2D(imgarr, (box_size, box_size), filter_size=(win_size, win_size),
+                                   bkg_estimator=bkg_estimator(),
+                                   bkg_rms_estimator=rms_estimator(),
+                                   exclude_percentile=percentile)
+            else:
+                bkg = Background2D(imgarr, (box_size, box_size), filter_size=(win_size, win_size),
+                                   bkg_estimator=bkg_estimator(),
+                                   bkgrms_estimator=rms_estimator(),
+                                   exclude_percentile=percentile)
 
         except Exception:
             bkg = None

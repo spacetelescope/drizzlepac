@@ -4,7 +4,8 @@ import numpy as np
 from astropy.utils.exceptions import AstropyDeprecationWarning
 from photutils.segmentation import SourceCatalog, detect_sources
 
-from drizzlepac.haputils.astrometric_utils import classify_sources
+from drizzlepac.haputils.astrometric_utils import (classify_sources,
+                                                   compute_2d_background)
 
 
 def test_classify_sources():
@@ -22,3 +23,19 @@ def test_classify_sources():
         srctype = classify_sources(catalog, 3.0)
 
     assert srctype.tolist() == [1, 0]
+
+
+def test_compute_2d_background():
+    rng = np.random.default_rng(0)
+    x = np.mgrid[:100, :100][1]
+    # a background gradient that a constant background cannot follow
+    data = 10 + 0.1 * x + rng.normal(0, 1, (100, 100))
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", AstropyDeprecationWarning)
+        bkg, _, bkg_rms, _ = compute_2d_background(data, 25, 3)
+
+    assert bkg.shape == data.shape
+    assert bkg_rms.shape == data.shape
+    # the background is a constant if Background2D fails
+    assert np.ptp(bkg) > 5

@@ -2023,7 +2023,10 @@ class HAPSegmentCatalog(HAPCatalogBase):
 
             # Need to keep an updated copy of the total image SourceCatalog object for use when
             # making measurements in the filtered images
-            self.total_source_cat = self.source_cat.get_labels(good_segm_rows_by_label)
+            if PHOTUTILS_GE_3:
+                self.total_source_cat = self.source_cat.select_labels(good_segm_rows_by_label)
+            else:
+                self.total_source_cat = self.source_cat.get_labels(good_segm_rows_by_label)
 
             # Clean up the existing column names, format, and descriptions
             # At this point self.source_cat has been converted into an Astropy table
@@ -2330,7 +2333,8 @@ class HAPSegmentCatalog(HAPCatalogBase):
                                                      labels=segm_img.big_segments)
 
             if self.diagnostic_mode:
-                log.info("Deblended {} out of {} segments".format(len(segm_img.big_segments), segm_img.nlabels))
+                n_labels = segm_img.n_labels if PHOTUTILS_GE_3 else segm_img.nlabels
+                log.info("Deblended {} out of {} segments".format(len(segm_img.big_segments), n_labels))
                 outname = self.imgname.replace(".fits", "_segment_deblended" + str(ncount) + ".fits")
                 fits.PrimaryHDU(data=segm_deblended_img.data).writeto(outname)
 
@@ -2357,7 +2361,7 @@ class HAPSegmentCatalog(HAPCatalogBase):
         -------
 
         """
-        if self.sources is None or self.sources.nlabels == 0:
+        if self.sources is None or (self.sources.n_labels if PHOTUTILS_GE_3 else self.sources.nlabels) == 0:
             # Report configuration values to log
             log.info("{}".format("=" * 80))
             log.info("")
@@ -2417,9 +2421,14 @@ class HAPSegmentCatalog(HAPCatalogBase):
         # Compute source properties...
         # No convolved image needed here since the detection_cat parameter is set.
         include_filter_cols.append('fwhm')
-        self.source_cat = SourceCatalog(imgarr_bkgsub, self.sources, background=self.image.bkg_background_ra,
-                                        detection_cat=self.total_source_cat,
-                                        error=total_error, wcs=self.image.imgwcs)
+        if PHOTUTILS_GE_3:
+            self.source_cat = SourceCatalog(imgarr_bkgsub, self.sources, background=self.image.bkg_background_ra,
+                                            detection_catalog=self.total_source_cat,
+                                            error=total_error, wcs=self.image.imgwcs)
+        else:
+            self.source_cat = SourceCatalog(imgarr_bkgsub, self.sources, background=self.image.bkg_background_ra,
+                                            detection_cat=self.total_source_cat,
+                                            error=total_error, wcs=self.image.imgwcs)
 
         enforce_icrs_compatibility(self.source_cat)
 
@@ -2824,7 +2833,11 @@ class HAPSegmentCatalog(HAPCatalogBase):
         self.source_cat = empty_table
         self.sources = copy.deepcopy(segm_img)
         if self.sources:
-            self.sources.nlabels = 0  # Insure nlabels is set to 0 to indicate no valid sources
+            # Insure the number of labels is set to 0 to indicate no valid sources
+            if PHOTUTILS_GE_3:
+                self.sources.n_labels = 0
+            else:
+                self.sources.nlabels = 0
 
 
     def _define_total_table(self, updated_table):

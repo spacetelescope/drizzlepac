@@ -21,9 +21,11 @@ number of the code change for that issue.  These PRs can be viewed at:
 3.12.0 (TBD)
 ============
 
-- Updated ``classify_sources`` to handle the ``SourceCatalog.elongation``
-  property being a plain array instead of a dimensionless ``Quantity`` in
-  photutils 3.2. [#2208]
+- Updated the HAP code for photutils 4.0. The names that were deprecated in
+  photutils 3.0 (``nlabels``, ``get_labels``, ``detection_cat``, and
+  ``bkgrms_estimator``) are no longer used with photutils 3.0 or later, and
+  ``classify_sources`` handles the ``SourceCatalog.elongation`` property being
+  a plain array instead of a dimensionless ``Quantity`` in photutils 3.2. [#2208]
 
 - Deprecating match_2dhist_fit function in favor of identical match_default_fit
   function. [#2189]
