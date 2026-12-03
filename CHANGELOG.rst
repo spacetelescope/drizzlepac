@@ -21,9 +21,11 @@ number of the code change for that issue.  These PRs can be viewed at:
 3.12.0 (TBD)
 ============
 
-- Updated ``classify_sources`` to handle the ``SourceCatalog.elongation``
-  property being a plain array instead of a dimensionless ``Quantity`` in
-  photutils 3.2. [#2208]
+- Updated the HAP code for photutils 4.0. The names that were deprecated in
+  photutils 3.0 (``nlabels``, ``get_labels``, ``detection_cat``, and
+  ``bkgrms_estimator``) are no longer used with photutils 3.0 or later, and
+  ``classify_sources`` handles the ``SourceCatalog.elongation`` property being
+  a plain array instead of a dimensionless ``Quantity`` in photutils 3.2. [#2208]
 
 - Added functionality for a SKIP_APOSTERIORI_IF_VISIT_LEVEL_ALIGNMENT environment 
   variable to control visit-level a posteriori alignment behavior. [#2203]

@@ -710,7 +710,8 @@ def verify_guiding(filename, min_length=MIN_LENGTH, min_lines=MIN_LINES):
     segm.remove_labels(pt_srcs)
     # If there are no sources left, this is akin to the check above where number
     # of sources < 2, so just return False
-    if segm.nlabels == 0:
+    n_sources = segm.n_labels if PHOTUTILS_GE_3 else segm.nlabels
+    if n_sources == 0:
         log.warning("After removal of suspected cosmic rays, there are no sources remaining in the image.")
         return False
     src_cat = SourceCatalog(imgarr, segm)  # clean up source catalog now...
