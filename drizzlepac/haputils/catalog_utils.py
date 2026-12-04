@@ -1216,8 +1216,9 @@ class HAPPointCatalog(HAPCatalogBase):
                     # Rename them to the pre-photutils 3+ names, which are the names
                     # returned by UserStarFinder and used in the rest of this class.
                     astrometric_utils._translate_columns(reg_sources)
-                    if 'n_pixels' in reg_sources.colnames:
-                        reg_sources.rename_column('n_pixels', 'npix')
+                    for new_name, old_name in (('n_pixels', 'npix'), ('orientation', 'pa')):
+                        if new_name in reg_sources.colnames:
+                            reg_sources.rename_column(new_name, old_name)
 
                     # Remove the extra column added in Photutils v2.0.  A "daofind_mag"
                     # column was added for comparison to the original IRAF DAOFIND algorithm.
@@ -2840,7 +2841,7 @@ class HAPSegmentCatalog(HAPCatalogBase):
         self.source_cat = empty_table
         self.sources = copy.deepcopy(segm_img)
         if self.sources:
-            # Insure the number of labels is set to 0 to indicate no valid sources
+            # Ensure the number of labels is set to 0 to indicate no valid sources
             if PHOTUTILS_GE_3:
                 self.sources.n_labels = 0
             else:
