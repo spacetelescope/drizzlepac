@@ -52,12 +52,13 @@ def test_extract_sources_plot():
     y, x = np.mgrid[:51, :101]
     data = 100 * np.exp(-((x - 25) ** 2 + (y - 25) ** 2) / 18)
     data += 100 * np.exp(-((x - 75) ** 2 + (y - 25) ** 2) / 18)
+    segment_threshold = np.full(data.shape, 5.0)
 
     with warnings.catch_warnings():
         warnings.simplefilter("error", AstropyDeprecationWarning)
         tbl, segm, _ = extract_sources(data, fwhm=3.0, classify=False,
                                        centering_mode="segmentation",
-                                       segment_threshold=np.full(data.shape, 5.0),
+                                       segment_threshold=segment_threshold,
                                        plot=True)
     plt.close("all")
 
