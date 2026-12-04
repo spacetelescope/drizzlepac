@@ -24,6 +24,9 @@ number of the code change for that issue.  These PRs can be viewed at:
 - Fixed a ``TypeError`` from the segmentation map colormap in the ``plot=True``
   diagnostic figure of ``extract_sources``. [#2208]
 
+- Fixed an ``AttributeError`` in ``crclean_image`` when no sources are detected
+  in the image. [#2208]
+
 - Fixed a ``KeyError`` when generating point-source catalogs with the ``dao``
   or ``iraf`` star finder, or with the ``DAOStarFinder`` fallback of the
   ``psf`` star finder, when using photutils 3.0 or later. [#2208]

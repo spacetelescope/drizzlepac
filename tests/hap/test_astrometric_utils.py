@@ -4,9 +4,11 @@ import numpy as np
 import pytest
 from astropy.utils.exceptions import AstropyDeprecationWarning
 from photutils.segmentation import SourceCatalog, detect_sources
+from photutils.utils.exceptions import NoDetectionsWarning
 
 from drizzlepac.haputils.astrometric_utils import (classify_sources,
                                                    compute_2d_background,
+                                                   crclean_image,
                                                    extract_sources)
 
 
@@ -61,3 +63,13 @@ def test_extract_sources_plot():
 
     assert len(tbl) == 2
     assert len(segm.labels) == 2
+
+
+def test_crclean_image_no_sources():
+    data = np.zeros((51, 51))
+    kernel = np.ones((7, 7)) / 49
+
+    with pytest.warns(NoDetectionsWarning, match="No sources were found"):
+        result = crclean_image(data, 5.0, kernel, 3.0)
+
+    assert result is data
