@@ -12,13 +12,13 @@ from drizzlepac.haputils.astrometric_utils import (classify_sources,
 
 def test_classify_sources():
     y, x = np.mgrid[:51, :101]
-    # a round source and a narrow source elongated along x
+    # A round source and a narrow source elongated along x
     data = 100 * np.exp(-((x - 25) ** 2 + (y - 25) ** 2) / 18)
     data += 100 * np.exp(-((x - 75) ** 2 / 200 + (y - 25) ** 2 / 2))
     segm = detect_sources(data, 5, 5)
     catalog = SourceCatalog(data, segm)
 
-    # the photutils deprecation warnings are subclasses of
+    # The photutils deprecation warnings are subclasses of
     # AstropyDeprecationWarning
     with warnings.catch_warnings():
         warnings.simplefilter("error", AstropyDeprecationWarning)
@@ -30,7 +30,7 @@ def test_classify_sources():
 def test_compute_2d_background():
     rng = np.random.default_rng(0)
     x = np.mgrid[:100, :100][1]
-    # a background gradient that a constant background cannot follow
+    # A background gradient that a constant background cannot follow
     data = 10 + 0.1 * x + rng.normal(0, 1, (100, 100))
 
     with warnings.catch_warnings():
@@ -39,7 +39,7 @@ def test_compute_2d_background():
 
     assert bkg.shape == data.shape
     assert bkg_rms.shape == data.shape
-    # the background is a constant if Background2D fails
+    # The background is a constant if Background2D fails
     assert np.ptp(bkg) > 5
 
 
