@@ -1329,11 +1329,12 @@ def crclean_image(imgarr, segment_threshold, kernel, fwhm,
         segm = detect_sources(convolve(imgarr, kernel), segment_threshold,
                               npixels=source_box, connectivity=4)
 
-    n_sources = segm.n_labels if PHOTUTILS_GE_3 else segm.nlabels
-    log.debug("Detected {} sources of all types ".format(n_sources))
     if segm is None:
         log.info("No sources to identify as cosmic-rays!")
         return imgarr
+
+    n_sources = segm.n_labels if PHOTUTILS_GE_3 else segm.nlabels
+    log.debug("Detected {} sources of all types ".format(n_sources))
 
     if deblend:
         if PHOTUTILS_GE_3:
