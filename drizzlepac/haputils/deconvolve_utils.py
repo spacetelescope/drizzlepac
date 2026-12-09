@@ -13,13 +13,13 @@ from astropy.io import fits as fits
 
 from photutils.detection import StarFinderBase, find_peaks
 from photutils.utils import NoDetectionsWarning
-from photutils import use_future_column_names
 
 from stsci.tools import fileutil as fu
 
 from . import astrometric_utils as amutils
 from ._detection_utils import (_DAOFindProperties, _StarCutout,
                                _StarFinderKernel, _find_stars)
+from ._photutils_compat import use_future_column_names
 from .. import astrodrizzle
 
 #

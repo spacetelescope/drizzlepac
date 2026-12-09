@@ -23,7 +23,6 @@ from photutils.background import (Background2D, SExtractorBackground,
                                   StdBackgroundRMS)
 from photutils.detection import DAOStarFinder, IRAFStarFinder
 from photutils.utils import calc_total_error
-from photutils import use_future_column_names
 
 from stsci.tools import logutil
 from stwcs.wcsutil import HSTWCS
@@ -33,6 +32,7 @@ from . import constants
 from . import photometry_tools
 from . import deconvolve_utils as decutils
 from . import processing_utils as proc_utils
+from ._photutils_compat import use_future_column_names
 
 try:
     from matplotlib import pyplot as plt
