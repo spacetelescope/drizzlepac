@@ -21,6 +21,22 @@ number of the code change for that issue.  These PRs can be viewed at:
 3.12.0 (TBD)
 ============
 
+- Fixed a ``TypeError`` from the segmentation map colormap in the ``plot=True``
+  diagnostic figure of ``extract_sources``. [#2208]
+
+- Fixed an ``AttributeError`` in ``crclean_image`` when no sources are detected
+  in the image. [#2208]
+
+- Fixed a ``KeyError`` when generating point-source catalogs with the ``dao``
+  or ``iraf`` star finder, or with the ``DAOStarFinder`` fallback of the
+  ``psf`` star finder, when using photutils 3.0 or later. [#2208]
+
+- Updated the HAP code for photutils 4.0. The names that were deprecated in
+  photutils 3.0 (``nlabels``, ``get_labels``, ``detection_cat``, and
+  ``bkgrms_estimator``) are no longer used with photutils 3.0 or later, and
+  ``classify_sources`` handles the ``SourceCatalog.elongation`` property being
+  a plain array instead of a dimensionless ``Quantity`` in photutils 3.2. [#2208]
+
 - Added functionality for a SKIP_APOSTERIORI_IF_VISIT_LEVEL_ALIGNMENT environment 
   variable to control visit-level a posteriori alignment behavior. [#2203]
 
