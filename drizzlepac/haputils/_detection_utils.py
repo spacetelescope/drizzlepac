@@ -17,7 +17,8 @@ from astropy.utils.exceptions import AstropyUserWarning
 import numpy as np
 from photutils.detection import find_peaks
 from photutils.utils.exceptions import NoDetectionsWarning
-from photutils import use_future_column_names
+
+from ._photutils_compat import use_future_column_names
 
 
 def _filter_data(data, kernel, mode='constant', fill_value=0.0,

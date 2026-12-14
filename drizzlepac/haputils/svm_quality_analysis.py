@@ -49,7 +49,6 @@ from bokeh.models.tools import HoverTool
 from itertools import chain
 import numpy as np
 from photutils.detection import DAOStarFinder
-from photutils import use_future_column_names
 from scipy import ndimage
 from scipy.spatial import KDTree
 
@@ -58,6 +57,7 @@ from drizzlepac import util, wcs_functions
 from drizzlepac.haputils import hla_flag_filter
 from drizzlepac.haputils import catalog_utils
 from drizzlepac.haputils import astrometric_utils as au
+from drizzlepac.haputils._photutils_compat import use_future_column_names
 from drizzlepac.haputils import cell_utils
 import drizzlepac.haputils.comparison_utils as cu
 import drizzlepac.haputils.diagnostic_utils as du
@@ -675,7 +675,7 @@ def compare_interfilter_crossmatches(total_obj_list, json_timestamp=None, json_t
 
             # write out ds9 region files if log level is 'debug'
             if log_level == logutil.logging.DEBUG:
-                out_reg_stuff = {"xyorig": ['x_centroid', 'y_centroid'],
+                out_reg_stuff = {"xyorig": [au.X_CENTROID, au.Y_CENTROID],
                                  "rd": ['ra', 'dec'],
                                  "xyref": ['xcentroid_ref', 'ycentroid_ref']}
                 for reg_type in out_reg_stuff.keys():
@@ -923,8 +923,8 @@ def transform_coords(filtobj_subdict, xmatch_ref_imgname, log_level=logutil.logg
     log.setLevel(log_level)
 
     # 1: stack up x_centroid and y_centroid columns from sources table
-    xy_centroid_values = np.stack((filtobj_subdict['sources']['x_centroid'],
-                                   filtobj_subdict['sources']['y_centroid']), axis=1)
+    xy_centroid_values = np.stack((filtobj_subdict['sources'][au.X_CENTROID],
+                                   filtobj_subdict['sources'][au.Y_CENTROID]), axis=1)
 
     # 2: perform coordinate transforms.
     origin = 0

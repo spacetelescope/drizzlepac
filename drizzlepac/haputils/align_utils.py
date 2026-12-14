@@ -27,7 +27,6 @@ from photutils import background
 from photutils.background import Background2D
 from photutils.detection import DAOStarFinder
 from photutils.utils import NoDetectionsWarning
-from photutils import use_future_column_names
 
 import stwcs
 from stwcs.wcsutil import HSTWCS
@@ -42,6 +41,7 @@ from . import astrometric_utils as amutils
 from . import analyze
 from . import deconvolve_utils as decutils
 from .astrometric_utils import _translate_columns
+from ._photutils_compat import use_future_column_names
 
 from tweakwcs.matchutils import XYXYMatch
 from tweakwcs.imalign import align_wcs
