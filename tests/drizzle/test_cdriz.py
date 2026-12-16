@@ -13,21 +13,21 @@ def kernel_pars():
 
 
 # "square", "point", "turbo", "gaussian", "lanczos3"
-@pytest.mark.parametrize("kernel", ["square", "point", "turbo"])
-def test_square_kernel(kernel_pars, kernel, return_png=False):
+@pytest.mark.parametrize("kernel_name", ["square", "point", "turbo"])
+def test_square_kernel(kernel_pars, kernel_name, return_png=False):
     """Function tests different c code point kernels (inputs already created on instantiation).
 
     Parameters
     ----------
     kernel_pars : Class
         The Class inintialized in Get_Grid which includes all of the inputs need to run cdriz.tdriz.
-    kernel: str [argument passed with parameterize]
+    kernel_name: str [argument passed with parameterize]
         The name of the kernel being used.
     return_png:
         Whether to return a png of the outputs.
     """
 
-    output_name = f"cdriz_{kernel}.png"
+    output_name = f"cdriz_{kernel_name}.png"
     relative_path = "truth_files"
     output_fullpath = cdriz_setup.get_output_fullpath(relative_path, output_name)
 
@@ -35,7 +35,7 @@ def test_square_kernel(kernel_pars, kernel, return_png=False):
     kernel_pars.insci[3, 3] = 1e4
 
     # resample:
-    cdriz_setup.cdriz_call(kernel_pars, kernel)
+    cdriz_setup.cdriz_call(kernel_pars, kernel_name)
 
     if return_png:
         # save truth file as figure
