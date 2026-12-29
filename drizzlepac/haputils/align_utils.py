@@ -469,7 +469,7 @@ class HAPImage:
         if 'rootname' in self.imghdu[0].header:
             self.rootname = self.imghdu[0].header['rootname']
         else:
-            self.rootname = self.imgname.rstrip('.fits')
+            self.rootname = self.imgname.removesuffix('.fits')
 
         # Fits file read
         self.num_sci = amutils.countExtn(self.imghdu)
