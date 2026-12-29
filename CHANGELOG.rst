@@ -24,6 +24,10 @@ number of the code change for that issue.  These PRs can be viewed at:
 - Fixed a ``TypeError`` from the segmentation map colormap in the ``plot=True``
   diagnostic figure of ``extract_sources``. [#2208]
 
+- The ``plot=True`` diagnostic figure of ``extract_sources`` now uses the
+  default colormap of the segmentation image, which avoids a deprecation
+  warning from the ``seed`` keyword with photutils 3.2 or later. [#2212]
+
 - Fixed an ``AttributeError`` in ``crclean_image`` when no sources are detected
   in the image. [#2208]
 
